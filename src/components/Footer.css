@@ -1,0 +1,188 @@
+.footer {
+  background-color: var(--color-brown);
+  color: var(--color-cream);
+  padding-block: var(--space-16) var(--space-8);
+}
+
+.footer__inner {
+  max-width: var(--container-xl);
+  margin-inline: auto;
+  padding-inline: var(--section-padding-x);
+}
+
+/* ── Top: columns + newsletter ── */
+.footer__top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 2fr;
+  gap: var(--space-12);
+  padding-bottom: var(--space-12);
+  border-bottom: 1px solid rgba(240, 230, 211, 0.12);
+}
+
+@media (max-width: 900px) {
+  .footer__top {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-10);
+  }
+}
+
+@media (max-width: 560px) {
+  .footer__top {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+}
+
+/* ── Column ── */
+.footer__col-heading {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+  margin-bottom: var(--space-5);
+}
+
+/* ── About col ── */
+.footer__about-brand {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-style: italic;
+  font-weight: var(--weight-medium);
+  color: var(--color-cream);
+  display: block;
+  margin-bottom: var(--space-4);
+}
+
+.footer__about-copy {
+  font-size: var(--text-sm);
+  line-height: var(--leading-loose);
+  color: rgba(240, 230, 211, 0.65);
+  max-width: 28ch;
+}
+
+/* ── Link list ── */
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.footer__link {
+  font-size: var(--text-sm);
+  color: rgba(240, 230, 211, 0.65);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+  width: fit-content;
+}
+
+.footer__link:hover {
+  color: var(--color-gold-light);
+}
+
+/* ── Newsletter col ── */
+.footer__newsletter-tagline {
+  font-size: var(--text-sm);
+  color: rgba(240, 230, 211, 0.65);
+  line-height: var(--leading-normal);
+  margin-bottom: var(--space-5);
+  max-width: 30ch;
+}
+
+.footer__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.footer__input-row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.footer__input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(240, 230, 211, 0.2);
+  background-color: rgba(240, 230, 211, 0.07);
+  color: var(--color-cream);
+  font-size: var(--text-sm);
+  transition: border-color var(--duration-base) var(--ease-out),
+              background-color var(--duration-base) var(--ease-out);
+  outline: none;
+}
+
+.footer__input::placeholder {
+  color: rgba(240, 230, 211, 0.35);
+}
+
+.footer__input:focus {
+  border-color: var(--color-gold-light);
+  background-color: rgba(240, 230, 211, 0.11);
+}
+
+.footer__submit {
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--color-gold);
+  color: var(--color-brown);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+  border: none;
+}
+
+.footer__submit:hover {
+  background-color: var(--color-gold-light);
+}
+
+.footer__submit:active {
+  transform: scale(0.97);
+}
+
+.footer__fine-print {
+  font-size: var(--text-xs);
+  color: rgba(240, 230, 211, 0.35);
+  line-height: var(--leading-normal);
+}
+
+/* ── Bottom bar ── */
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding-top: var(--space-8);
+}
+
+.footer__copyright {
+  font-size: var(--text-xs);
+  color: rgba(240, 230, 211, 0.35);
+  letter-spacing: var(--tracking-wide);
+}
+
+.footer__bottom-links {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.footer__bottom-link {
+  font-size: var(--text-xs);
+  color: rgba(240, 230, 211, 0.35);
+  text-decoration: none;
+  letter-spacing: var(--tracking-wide);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.footer__bottom-link:hover {
+  color: var(--color-gold-light);
+}
