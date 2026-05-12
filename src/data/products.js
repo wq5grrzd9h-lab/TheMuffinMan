@@ -1,13 +1,13 @@
-// Gradient palette — indices referenced by each product's colorIndex
+// Gradient palette — grayscale for strict B&W doodle aesthetic
 export const CARD_GRADIENTS = [
-  'linear-gradient(145deg, #C8922A 0%, #A87420 100%)', // 0 warm gold
-  'linear-gradient(145deg, #2C1A0E 0%, #5C3D20 100%)', // 1 deep espresso
-  'linear-gradient(145deg, #DFB05A 0%, #C8922A 100%)', // 2 honeyed gold
-  'linear-gradient(145deg, #5C3D20 0%, #8C6440 100%)', // 3 mid brown
-  'linear-gradient(145deg, #8C6440 0%, #A87420 100%)', // 4 tawny
-  'linear-gradient(145deg, #A87420 0%, #2C1A0E 100%)', // 5 gold to dark
-  'linear-gradient(145deg, #3A2010 0%, #8C6440 100%)', // 6 roasted
-  'linear-gradient(145deg, #5C3D20 0%, #DFB05A 100%)', // 7 dark to light gold
+  'linear-gradient(145deg, #D8D8D8 0%, #A8A8A8 100%)', // 0 light to mid gray
+  'linear-gradient(145deg, #1A1A1A 0%, #3A3A3A 100%)', // 1 near black
+  'linear-gradient(145deg, #E8E8E8 0%, #C0C0C0 100%)', // 2 very light gray
+  'linear-gradient(145deg, #555555 0%, #888888 100%)', // 3 mid gray
+  'linear-gradient(145deg, #888888 0%, #AAAAAA 100%)', // 4 warm mid
+  'linear-gradient(145deg, #AAAAAA 0%, #2A2A2A 100%)', // 5 light to dark
+  'linear-gradient(145deg, #3A3A3A 0%, #888888 100%)', // 6 dark to mid
+  'linear-gradient(145deg, #555555 0%, #D8D8D8 100%)', // 7 mid to light
 ]
 
 export const CATEGORIES = ['All', 'Classic', 'Seasonal', 'Gluten-Free', 'Vegan']

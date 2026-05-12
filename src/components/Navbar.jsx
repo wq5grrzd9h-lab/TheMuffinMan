@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
+import logo from '../assets/logo.png'
 import './Navbar.css'
 
 const NAV_LINKS = [
@@ -53,9 +54,9 @@ export default function Navbar() {
     <>
       <header className="navbar" role="banner">
         <div className="navbar__inner">
-          {/* Brand */}
+          {/* Logo */}
           <Link to="/" className="navbar__brand" aria-label="The Muffin Man — home">
-            The Muffin Man
+            <img src={logo} alt="The Muffin Man" className="navbar__logo" />
           </Link>
 
           {/* Desktop nav */}
@@ -117,8 +118,8 @@ export default function Navbar() {
         aria-label="Navigation menu"
       >
         <div className="mobile-drawer__header">
-          <Link to="/" className="mobile-drawer__brand" tabIndex={open ? 0 : -1}>
-            The Muffin Man
+          <Link to="/" className="mobile-drawer__brand" tabIndex={open ? 0 : -1} aria-label="The Muffin Man — home">
+            <img src={logo} alt="The Muffin Man" className="navbar__logo navbar__logo--sm" />
           </Link>
           <button
             className="mobile-drawer__close"

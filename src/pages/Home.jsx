@@ -1,6 +1,7 @@
 import { useRef, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
+import logo from '../assets/logo.png'
 import './Home.css'
 
 // ─── Intersection Observer hook ────────────────────────────────────────────
@@ -186,48 +187,37 @@ function ProductCard({ product, index }) {
   )
 }
 
-// ─── Ornament SVG ──────────────────────────────────────────────────────────
-function Ornament() {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="24" cy="24" r="5"  stroke="currentColor" strokeWidth="1"   />
-      <circle cx="24" cy="24" r="12" stroke="currentColor" strokeWidth="0.5" opacity="0.45" />
-      <line x1="0"  y1="24" x2="17" y2="24" stroke="currentColor" strokeWidth="0.5" opacity="0.4" />
-      <line x1="31" y1="24" x2="48" y2="24" stroke="currentColor" strokeWidth="0.5" opacity="0.4" />
-    </svg>
-  )
-}
-
 // ─── Sections ──────────────────────────────────────────────────────────────
 function Hero() {
   return (
     <section className="hero" aria-label="Hero">
-      <div className="hero__bg" aria-hidden="true" />
       <div className="hero__inner container">
-        <div className="hero__eyebrow">
-          <span className="label">Est. 2024 · Small Batch · Artisan</span>
+
+        {/* Left column — copy */}
+        <div className="hero__content">
+          <div className="hero__eyebrow">
+            <span className="label">Est. 2024 · Small Batch · Artisan</span>
+          </div>
+          <h1 className="hero__headline">
+            Baked Fresh.<br />
+            <em>Shipped to You.</em>
+          </h1>
+          <p className="hero__sub">
+            Small-batch artisan muffins made with heirloom grains and seasonal
+            ingredients. Order tonight. Baked tomorrow. On your doorstep by Thursday.
+          </p>
+          <div className="hero__ctas">
+            <Link to="/shop" className="btn btn--primary">Shop All Muffins</Link>
+            <Link to="/shop?box=build" className="btn btn--secondary">Build a Box</Link>
+          </div>
         </div>
 
-        <h1 className="hero__headline">
-          Baked Fresh.<br />
-          <em>Shipped to You.</em>
-        </h1>
-
-        <p className="hero__sub">
-          Small-batch artisan muffins made with heirloom grains and seasonal
-          ingredients. Order tonight. Baked tomorrow. On your doorstep by Thursday.
-        </p>
-
-        <div className="hero__ctas">
-          <Link to="/shop" className="btn btn--primary">Shop All Muffins</Link>
-          <Link to="/shop?box=build" className="btn btn--secondary">Build a Box</Link>
+        {/* Right column — logo with hand-drawn doodle ring backdrop */}
+        <div className="hero__visual" aria-hidden="true">
+          <div className="hero__doodle-ring" />
+          <img src={logo} alt="" className="hero__logo-img" />
         </div>
 
-        <div className="hero__ornament" aria-hidden="true">
-          <span className="hero__ornament-line hero__ornament-line--left" />
-          <Ornament />
-          <span className="hero__ornament-line hero__ornament-line--right" />
-        </div>
       </div>
     </section>
   )
