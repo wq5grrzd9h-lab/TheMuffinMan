@@ -267,6 +267,40 @@ small {
   border-radius: var(--radius-sm);
 }
 
+/* Inputs manage focus through border-color — suppress duplicate ring */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+/* Round focus rings for pill/icon buttons */
+button:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Global active press feedback ──────────────────────────────────────── */
+button:active:not(:disabled),
+a:active {
+  opacity: 0.88;
+}
+
+/* ─── Reduced-motion global kill-switch ─────────────────────────────────── */
+/*
+ * Per-component prefers-reduced-motion blocks handle value resets (opacity: 1,
+ * transform: none). This rule additionally zeroes all durations as a safety net.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration:        0.01ms !important;
+    animation-iteration-count: 1      !important;
+    transition-duration:       0.01ms !important;
+  }
+}
+
 /* ─── Divider ────────────────────────────────────────────────────────────── */
 hr {
   border: none;

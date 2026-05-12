@@ -1,7 +1,17 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { useLocation, BrowserRouter, Routes, Route } from 'react-router-dom'
 import { CartProvider } from './context/CartContext'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import BackToTop from './components/BackToTop'
+import CookieBanner from './components/CookieBanner'
+import Home from './pages/Home'
+import Shop from './pages/Shop'
+import ProductDetail from './pages/ProductDetail'
+import Cart from './pages/Cart'
+import Checkout from './pages/Checkout'
+import OrderConfirmation from './pages/OrderConfirmation'
+import Gifting from './pages/Gifting'
+import NotFound from './pages/NotFound'
 import './App.css'
 
 function Placeholder({ title }) {
@@ -18,23 +28,43 @@ function Placeholder({ title }) {
   )
 }
 
+/*
+ * TransitionLayout must live inside <BrowserRouter> so it can call useLocation.
+ * Keying the wrapper div on location.key remounts it on every navigation,
+ * re-triggering the .page-transition CSS animation.
+ */
+function TransitionLayout() {
+  const location = useLocation()
+  return (
+    <div key={location.key} className="page-transition">
+      <Routes>
+        <Route path="/"                   element={<Home />} />
+        <Route path="/shop"               element={<Shop />} />
+        <Route path="/product/:id"        element={<ProductDetail />} />
+        <Route path="/gifting"            element={<Gifting />} />
+        <Route path="/cart"               element={<Cart />} />
+        <Route path="/checkout"           element={<Checkout />} />
+        <Route path="/order-confirmation" element={<OrderConfirmation />} />
+        <Route path="/our-story"          element={<Placeholder title="Our Story" />} />
+        <Route path="/faq"                element={<Placeholder title="FAQ" />} />
+        <Route path="/shipping-policy"    element={<Placeholder title="Shipping Policy" />} />
+        <Route path="/returns"            element={<Placeholder title="Returns" />} />
+        <Route path="/privacy"            element={<Placeholder title="Privacy Policy" />} />
+        <Route path="*"                   element={<NotFound />} />
+      </Routes>
+    </div>
+  )
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <CartProvider>
         <Navbar />
-        <Routes>
-          <Route path="/"               element={<Placeholder title="Artisan muffins, shipped to your door." />} />
-          <Route path="/shop"           element={<Placeholder title="Shop" />} />
-          <Route path="/our-story"      element={<Placeholder title="Our Story" />} />
-          <Route path="/gifting"        element={<Placeholder title="Gifting" />} />
-          <Route path="/cart"           element={<Placeholder title="Your Cart" />} />
-          <Route path="/faq"            element={<Placeholder title="FAQ" />} />
-          <Route path="/shipping-policy" element={<Placeholder title="Shipping Policy" />} />
-          <Route path="/returns"        element={<Placeholder title="Returns" />} />
-          <Route path="*"               element={<Placeholder title="Page not found." />} />
-        </Routes>
+        <TransitionLayout />
         <Footer />
+        <BackToTop />
+        <CookieBanner />
       </CartProvider>
     </BrowserRouter>
   )
